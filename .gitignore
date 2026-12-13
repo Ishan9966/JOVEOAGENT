@@ -32,3 +32,6 @@ frontend/dist/
 
 # local design-tool working files
 .impeccable/
+
+.vercel
+.env*
