@@ -6,6 +6,7 @@ Useful for working on the UI. Never use its output as a real market brief.
 """
 
 import sys
+import os
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -21,4 +22,4 @@ api.service = ScoutService(make_settings(adzuna_min_interval_s=0), llm=FakeLLM()
 api.service.demo = True  # the UI labels everything as synthetic demo data
 
 if __name__ == "__main__":
-    uvicorn.run(api.app, host="127.0.0.1", port=8000)
+    uvicorn.run(api.app, host="0.0.0.0", port=int(os.getenv("PORT", "8000")))
