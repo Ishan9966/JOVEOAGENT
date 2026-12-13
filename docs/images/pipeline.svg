@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 230" width="960" height="230" role="img" aria-label="Agent pipeline: Understand, Clarify (pause), Plan (optional pause), Search (broadens up to 2 times), Analyse (parallel batches), Write">
+  <style>
+    .card { fill: #ffffff; stroke: #e5e7eb; }
+    .stage { fill: #ffffff; stroke: #d1d5db; stroke-width: 1.5; }
+    .label { font: 600 15px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #111827; }
+    .sub { font: 400 12px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #6b7280; }
+    .tag { font: 600 11px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .rail { stroke: #e5e7eb; stroke-width: 2; }
+    .dot { fill: #5b5bd6; }
+    .pause { fill: #fff8eb; stroke: #fbdba7; }
+    .pausetxt { fill: #92400e; }
+    .loop { fill: none; stroke: #c5c5f5; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .looptxt { fill: #4040b0; }
+    .s { animation: lit 9s infinite; }
+    .s1 { animation-delay: 0s; } .s2 { animation-delay: 1.5s; } .s3 { animation-delay: 3s; }
+    .s4 { animation-delay: 4.5s; } .s5 { animation-delay: 6s; } .s6 { animation-delay: 7.5s; }
+    @keyframes lit {
+      0%, 100% { stroke: #d1d5db; fill: #ffffff; }
+      4%, 14% { stroke: #5b5bd6; fill: #f0f0fe; }
+      20% { stroke: #c5c5f5; fill: #ffffff; }
+    }
+    .runner { animation: run 9s linear infinite; }
+    @keyframes run { from { transform: translateX(0); } to { transform: translateX(800px); } }
+    .loop { animation: dash 1.2s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -16; } }
+    @media (prefers-reduced-motion: reduce) { .s, .runner, .loop { animation: none; } }
+  </style>
+  <rect class="card" x="0.5" y="0.5" width="959" height="229" rx="12"/>
+  <line class="rail" x1="80" y1="100" x2="880" y2="100"/>
+  <g class="runner"><circle class="dot" cx="80" cy="100" r="5"/></g>
+
+  <!-- stages: centres at 80, 240, 400, 560, 720, 880 -->
+  <g>
+    <rect class="stage s s1" x="20" y="78" width="120" height="44" rx="8"/>
+    <text class="label" x="80" y="105" text-anchor="middle">Understand</text>
+    <text class="sub" x="80" y="146" text-anchor="middle">role, location,</text>
+    <text class="sub" x="80" y="162" text-anchor="middle">is it clear?</text>
+  </g>
+  <g>
+    <rect class="stage s s2" x="180" y="78" width="120" height="44" rx="8"/>
+    <text class="label" x="240" y="105" text-anchor="middle">Clarify</text>
+    <rect class="pause" x="186" y="32" width="108" height="24" rx="12"/>
+    <text class="tag pausetxt" x="240" y="48" text-anchor="middle">⏸ interrupt()</text>
+    <text class="sub" x="240" y="146" text-anchor="middle">1–3 questions,</text>
+    <text class="sub" x="240" y="162" text-anchor="middle">max 2 rounds</text>
+  </g>
+  <g>
+    <rect class="stage s s3" x="340" y="78" width="120" height="44" rx="8"/>
+    <text class="label" x="400" y="105" text-anchor="middle">Plan</text>
+    <rect class="pause" x="338" y="32" width="124" height="24" rx="12"/>
+    <text class="tag pausetxt" x="400" y="48" text-anchor="middle">⏸ optional review</text>
+    <text class="sub" x="400" y="146" text-anchor="middle">titles, area,</text>
+    <text class="sub" x="400" y="162" text-anchor="middle">date window</text>
+  </g>
+  <g>
+    <rect class="stage s s4" x="500" y="78" width="120" height="44" rx="8"/>
+    <text class="label" x="560" y="105" text-anchor="middle">Search</text>
+    <path class="loop" d="M 530 78 C 530 30, 590 30, 590 78"/>
+    <text class="tag looptxt" x="560" y="30" text-anchor="middle">broaden ≤ 2×</text>
+    <text class="sub" x="560" y="146" text-anchor="middle">@tool search_jobs</text>
+    <text class="sub" x="560" y="162" text-anchor="middle">dedupe + filter</text>
+  </g>
+  <g>
+    <rect class="stage s s5" x="660" y="78" width="120" height="44" rx="8"/>
+    <text class="label" x="720" y="105" text-anchor="middle">Analyse</text>
+    <rect x="672" y="38" width="96" height="22" rx="11" fill="#f0f0fe" stroke="#c5c5f5"/>
+    <text class="tag looptxt" x="720" y="53" text-anchor="middle">Send × N</text>
+    <text class="sub" x="720" y="146" text-anchor="middle">parallel batches,</text>
+    <text class="sub" x="720" y="162" text-anchor="middle">stats in Python</text>
+  </g>
+  <g>
+    <rect class="stage s s6" x="820" y="78" width="120" height="44" rx="8"/>
+    <text class="label" x="880" y="105" text-anchor="middle">Write</text>
+    <text class="sub" x="880" y="146" text-anchor="middle">Pydantic brief</text>
+    <text class="sub" x="880" y="162" text-anchor="middle">JSON + Markdown</text>
+  </g>
+  <text class="sub" x="480" y="208" text-anchor="middle">LangGraph StateGraph · checkpointer · conditional edges · retries + fallback model · SQLite Store memory</text>
+</svg>

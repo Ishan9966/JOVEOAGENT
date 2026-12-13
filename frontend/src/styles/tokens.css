@@ -1,0 +1,105 @@
+/* Scout design tokens. Category-standard product UI benchmarked against Linear, Stripe and Attio:
+   white work surface, cool-gray chrome, one indigo accent for action/selection/data,
+   status colours only for outlook and confidence (always with icon + label). */
+
+:root {
+  color-scheme: light;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Type scale (1.143 ratio, fixed rem for product UI) */
+  --text-xs: 0.75rem;    /* 12 */
+  --text-sm: 0.8125rem;  /* 13 */
+  --text-base: 0.875rem; /* 14 */
+  --text-md: 0.9375rem;  /* 15 */
+  --text-lg: 1.0625rem;  /* 17 */
+  --text-xl: 1.375rem;   /* 22 */
+  --text-2xl: 1.75rem;   /* 28 */
+
+  /* Spacing (4px grid) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+
+  /* Neutrals */
+  --bg: #ffffff;
+  --bg-chrome: #f7f8fa;     /* sidebar, run panel */
+  --bg-subtle: #f3f4f6;     /* hover, wells */
+  --bg-muted: #e5e7eb;      /* pressed, tracks */
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --text: #111827;
+  --text-2: #374151;
+  --text-3: #4b5563;        /* 7.6:1 on white */
+  --text-4: #6b7280;        /* 4.8:1 on white, 4.6:1 on chrome */
+
+  /* Accent: indigo */
+  --accent: #5b5bd6;
+  --accent-hover: #4f4fc9;
+  --accent-press: #4545b8;
+  --accent-text: #4040b0;
+  --accent-subtle: #f0f0fe;
+  --accent-subtle-2: #e2e2fc;
+  --accent-border: #c5c5f5;
+  --on-accent: #ffffff;
+  --on-status: #ffffff;
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px #8d8deb;
+
+  /* Data ramp (sequential indigo, light to dark) */
+  --data-1: #3e3ebd;
+  --data-2: #7272e0;
+  --data-3: #a8a8ef;
+  --data-4: #d4d4f7;
+
+  /* Status */
+  --good: #15803d; --good-text: #166534; --good-bg: #ecfdf3; --good-border: #bbf0cf;
+  --warn: #b45309; --warn-text: #92400e; --warn-bg: #fff8eb; --warn-border: #fbdba7;
+  --bad: #c2262d;  --bad-text: #9f1c22;  --bad-bg: #fef1f1;  --bad-border: #f8c9cb;
+
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+  --shadow-md: 0 4px 12px -2px rgba(17, 24, 39, 0.08), 0 2px 4px -2px rgba(17, 24, 39, 0.05);
+  --shadow-lg: 0 16px 40px -8px rgba(17, 24, 39, 0.16), 0 4px 10px -4px rgba(17, 24, 39, 0.08);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111113;
+    --bg-chrome: #18181b;
+    --bg-subtle: #1f1f23;
+    --bg-muted: #2a2a2f;
+    --border: #2a2a2f;
+    --border-strong: #3a3a40;
+    --text: #f4f4f5;
+    --text-2: #d4d4d8;
+    --text-3: #a1a1aa;
+    --text-4: #8e8e97;
+
+    --accent: #6e6ee6;
+    --accent-hover: #7f7fea;
+    --accent-press: #6262dc;
+    --accent-text: #a5a5f5;
+    --accent-subtle: #1d1d36;
+    --accent-subtle-2: #26264a;
+    --accent-border: #3b3b78;
+    --focus: 0 0 0 2px var(--bg), 0 0 0 4px #7f7fea;
+
+    --data-1: #8f8ff0;
+    --data-2: #6a6ad8;
+    --data-3: #4a4ab0;
+    --data-4: #33337a;
+
+    --good: #4ade80; --good-text: #86efac; --good-bg: #0f2a1a; --good-border: #1f5233;
+    --on-status: #111113;
+    --warn: #fbbf24; --warn-text: #fcd34d; --warn-bg: #2b2010; --warn-border: #5c4310;
+    --bad: #f87171;  --bad-text: #fca5a5;  --bad-bg: #2d1416;  --bad-border: #5e2327;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.6);
+  }
+}
