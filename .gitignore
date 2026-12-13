@@ -19,6 +19,9 @@ backend/data/
 frontend/node_modules/
 frontend/dist/
 
+# vercel
+.vercel/
+
 # os / editors
 .DS_Store
 .idea/
